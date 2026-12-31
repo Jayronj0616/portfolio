@@ -1,11 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 
 // How long a page built from these reads may be served before it is
-// rebuilt in the background. Short enough that an edit made straight in
-// Supabase (SQL editor, a script) shows up within about a minute; the
-// admin dashboard doesn't wait for this -- its Server Actions call
+// rebuilt in the background. An edit made straight in Supabase (SQL
+// editor, a script) can take about an hour to show up. It was 60 seconds,
+// but uptime checks every few minutes then rebuilt the homepage nearly
+// every time and used up Vercel's free CPU (Dec 2026). The admin
+// dashboard doesn't wait for this -- its Server Actions call
 // revalidatePath, which refreshes the pages immediately.
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 3600;
 
 let cached = null;
 

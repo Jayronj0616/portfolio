@@ -96,8 +96,8 @@ full CRUD instead, the template is `src/app/admin/(dashboard)/testimonials/`.
 - **Every Supabase read goes through the fetch wrapper in `src/lib/supabase/server.js` — do not remove
   it.** `/` and `/projects` use no request-time APIs, so Next caches their `fetch` calls "indefinitely"
   by default (stored in `.next/cache/fetch-cache` as `revalidate=31536000`, one year, and restored between
-  builds). Without the wrapper's `next: { revalidate: 60 }` the site serves database content from days ago.
-  Consequence to know: an edit made straight in Supabase shows up within about a minute; an edit made in
+  builds). Without the wrapper's `next: { revalidate: 3600 }` the site serves database content from days ago.
+  Consequence to know: an edit made straight in Supabase shows up within about an hour; an edit made in
   `/admin` shows immediately because the Server Actions call `revalidatePath`. A new public page that shows
   database content must be added to those `revalidatePath` calls, or it will lag behind admin edits.
 - **The dashboard's public URL is not `/admin` in production.** The files live in `src/app/admin/`, but
